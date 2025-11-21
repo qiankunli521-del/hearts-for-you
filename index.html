@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>爱心发射</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            height: 100vh;
+            background: linear-gradient(135deg, #ff9d6c, #ff6c8c);
+            overflow: hidden;
+            cursor: pointer;
+        }
+        .heart {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: #fff;
+            transform: rotate(45deg);
+            animation: float 3s ease-in-out forwards;
+            opacity: 0;
+        }
+        .heart:before, .heart:after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: #fff;
+            border-radius: 50%;
+        }
+        .heart:before { top: -10px; left: 0; }
+        .heart:after { top: 0; left: -10px; }
+        @keyframes float {
+            0% { transform: rotate(45deg) translateY(0); opacity: 1; }
+            100% { transform: rotate(45deg) translateY(-100vh); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <script>
+        // 页面加载完成后自动执行
+        window.addEventListener('load', function() {
+            // 创建521个爱心
+            for (let i = 0; i < 521; i++) {
+                createHeart();
+            }
+        });
+        
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            
+            // 随机颜色
+            const colors = ['#ff3e6c', '#ff6b8c', '#ff9d6c', '#ffc0cb', '#ffffff'];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            heart.style.backgroundColor = color;
+            heart.style.setProperty('--before-bg', color);
+            heart.style.setProperty('--after-bg', color);
+            
+            // 随机大小
+            const size = Math.random() * 20 + 10;
+            heart.style.width = `${size}px`;
+            heart.style.height = `${size}px`;
+            
+            // 随机位置
+            const x = Math.random() * window.innerWidth;
+            const y = Math.random() * window.innerHeight;
+            heart.style.left = `${x}px`;
+            heart.style.top = `${y}px`;
+            
+            // 随机动画时长
+            const duration = Math.random() * 3 + 2;
+            heart.style.animationDuration = `${duration}s`;
+            
+            // 随机旋转
+            const rotate = Math.random() * 45;
+            heart.style.transform = `rotate(${rotate}deg)`;
+            
+            document.body.appendChild(heart);
+            
+            // 动画结束后移除
+            setTimeout(() => {
+                heart.remove();
+            }, duration * 1000);
+        }
+    </script>
+</body>
+</html>
